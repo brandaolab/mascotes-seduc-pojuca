@@ -146,6 +146,10 @@ main{padding:28px 0 40px}
 #fvoto .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}
 #fvoto .ok input{width:24px;height:24px;flex:none;margin-top:2px}
 .hp{position:absolute!important;left:-9999px}
+.confbox{max-width:760px;margin:24px auto 0;background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:20px 20px 22px;font-size:18px;line-height:1.5}
+.confbox h2{margin:0 0 6px;font-size:clamp(26px,5vw,34px);color:var(--blue)}
+.confbox.er{border-color:#b3261e}.confbox.er h2{color:#b3261e}
+.confbox a{display:inline-flex;margin-top:12px;min-height:48px;align-items:center;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--sun)}
 .escolha{font-size:18px;background:var(--card);border-radius:12px;padding:10px 14px;border:2px dashed var(--line)}
 .escolha.tem{border:2px solid var(--blue)}
 .cta{width:100%;cursor:pointer}
@@ -187,6 +191,7 @@ main{padding:28px 0 40px}
 .v:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <main class="wrap" id="v-votacao" hidden>
+  <div class="confbox" id="confbox" hidden role="status" aria-live="polite"></div>
   <section id="comovotar" hidden>
     <h2>Vote no seu mascote</h2>
     <p class="lead">Escolha o mascote, escreva seu nome e seu e-mail e envie. Depois, confirme pelo e-mail que você vai receber.</p>
@@ -396,6 +401,22 @@ const route=()=>{const t=location.hash==='#votacao'?'votacao':location.hash==='#
   $('#res').classList.toggle('off',!OPEN||t!=='votacao');$('#breve').hidden=OPEN||VOTE;$('#comovotar').hidden=!VOTE;$('#urna').hidden=!OPEN;
   document.querySelectorAll('#tabs a').forEach(x=>{if(x.dataset.t===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
 addEventListener('hashchange',route);route();
+const confirmarVoto=async()=>{
+  const c=new URLSearchParams(location.search).get('confirmar');if(!c)return;
+  history.replaceState(null,'',location.pathname+'#votacao');route();
+  const box=$('#confbox');box.hidden=false;box.className='confbox';box.innerHTML='<h2>Confirmando seu voto…</h2><p>Aguarde um instante.</p>';box.scrollIntoView({block:'start'});
+  const T={confirmado:['Voto confirmado!',d=>`Seu voto no mascote <b>Nº ${d.numero} · ${esc(d.mascote)}</b> foi contado. Obrigado por participar!`],
+    ja_confirmado:['Voto já confirmado',()=>'Este voto já tinha sido confirmado. Obrigado!'],
+    duplicado:['Este e-mail já votou',()=>'Vale só o primeiro voto confirmado de cada e-mail.'],
+    invalido:['Link inválido',()=>'Não encontramos este voto. Confira se abriu o link do e-mail mais recente.']};
+  for(let k=0;k<2;k++){try{
+    const d=await fetch(ENDPOINT+'?json=1&confirmar='+encodeURIComponent(c),{cache:'no-store'}).then(r=>r.json());
+    const t=T[d.status]||T.invalido;box.classList.toggle('er',!d.ok);
+    box.innerHTML=`<h2>${t[0]}</h2><p>${t[1](d)}</p><a href="#placar">Ver o placar</a>`;return;
+  }catch(e){await new Promise(r=>setTimeout(r,1500))}}
+  box.classList.add('er');box.innerHTML='<h2>Não foi possível confirmar agora</h2><p>Verifique a internet e toque de novo no botão do e-mail.</p>';
+};
+confirmarVoto();
 let db=null,user=null,ref=null,mine=null,pending=null,busy=false,ready=false;
 const status=h=>{$('#status').innerHTML=h};
 const paint=()=>{
