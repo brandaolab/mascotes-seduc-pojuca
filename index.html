@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascotes finalistas – SEDUC Pojuca</title>
+<meta name="claude:search" content="Exposição online dos mascotes finalistas da categoria desenho, criados por alunos de escolas municipais, com uma aba de votação em que a pessoa escolhe o mascote numa lista com miniaturas, informa nome e e-mail e confirma o voto pelo e-mail recebido. Mostra os desenhos digitalizados em um carrossel que roda sozinho, com miniaturas, setas e o nome do mascote e da escola, ampliáveis ao toque. Parecida com uma galeria de concurso escolar ou mural de exposição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bitter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f2,#0f1f15);--ink:light-dark(#17241c,#eef4ee);--soft:light-dark(#4a5a50,#b6c7bb);--blue:#1e5b36;--sun:#f2c230;--or:#1e5b36;--card:light-dark(#ffffff,#16291d);--line:light-dark(#dce6da,#2a4434);--ok:#1e5b36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,.m{font-family:Bitter,Rockwell,Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:0 0 26px}
+.stripe{height:6px;background:var(--sun)}
+.brand{display:flex;align-items:center;gap:14px;padding:16px 0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.educar{background:#fff;border-radius:14px;padding:6px 10px;display:flex}
+.educar img{height:72px;width:auto}
+.brand img{height:80px;width:auto;max-width:100%}
+.brand span{font-family:Bitter,Georgia,serif;font-weight:700;font-size:17px;line-height:1.25;border-left:2px solid var(--sun);padding-left:14px}
+.brand small{display:block;font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif;font-weight:400;font-size:13px;color:#d7e6da}
+header .tag{display:inline-block;background:var(--sun);color:#14183a;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;margin-bottom:12px}
+header h1{font-size:clamp(32px,5.4vw,50px)}
+#tabs{display:flex;gap:6px;margin-top:22px;padding:0 clamp(16px,4vw,32px)}
+#tabs a{color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center;background:rgba(255,255,255,.12)}
+#tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+#tabs a:focus-visible{outline:3px solid var(--sun)}
+@media(max-width:420px){#tabs{gap:4px}#tabs a{padding:10px 13px;font-size:16px}}
+header{padding-bottom:0!important}
+header p{margin:10px 0 0;max-width:62ch;color:#e3eee5}
+#status{margin-top:16px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-weight:600}
+#status b{color:var(--sun)}
+</style>
+<header>
+  <div class="stripe"></div>
+  <div class="wrap">
+    <div class="top"><div class="brand"><img src="img/logo-pojuca-seduc-branca.png" alt="Prefeitura Municipal de Pojuca, Secretaria de Educação (SEDUC)"></div></div>
+    <span class="tag">Concurso de mascotes · Categoria Desenho</span>
+    <h1>Mascotes finalistas</h1>
+    <p>Treze escolas da rede municipal, treze mascotes criados pelos próprios alunos. Conheça cada um.</p>
+    <div id="status" role="status" hidden>Conectando à votação…</div>
+  </div>
+  <nav id="tabs" class="wrap" aria-label="Seções">
+    <a href="#exposicao" data-t="exposicao">Exposição</a>
+    <a href="#votacao" data-t="votacao">Votação</a>
+    <a href="#placar" data-t="placar">Placar</a>
+  </nav>
+</header>
+
+<style>
+.car{position:relative}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:20px;background:var(--card);border:2px solid var(--line)}
+#track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column}
+.sl .esc{background:var(--blue);color:#fff;font-family:Bitter,Georgia,serif;font-weight:700;font-size:clamp(18px,2.4vw,24px);line-height:1.25;text-align:center;padding:14px 18px;min-height:58px;display:flex;align-items:center;justify-content:center;border-bottom:4px solid var(--sun)}
+.sl .art{height:clamp(260px,58vh,560px);background:#fff;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.sl .art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.sl .art svg{width:min(100%,520px);height:auto}
+.sl figcaption{padding:16px 20px 20px;text-align:center;border-top:2px solid var(--line)}
+.sl .m{font-size:clamp(24px,3.4vw,32px);color:var(--blue)}
+:root[data-theme=dark] .sl .m{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sl .m{color:var(--sun)}}
+.sl .e{font-size:15px}
+.sl .au{margin-top:6px;font-size:17px;color:var(--soft)}
+.sl .au b{color:var(--ink);font-weight:700}
+.nav{position:absolute;top:calc(62px + clamp(260px,58vh,560px)/2 - 26px);width:52px;height:52px;border-radius:50%;border:3px solid var(--sun);background:var(--blue);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
+#prev{left:10px}#next{right:10px}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px;flex-wrap:wrap}
+#count{font-weight:800;color:var(--soft)}
+#play{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);font-weight:800}
+#thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+#thumbs button{flex:0 0 auto;width:76px;height:60px;border-radius:10px;border:3px solid transparent;background:#fff;padding:2px;overflow:hidden}
+#thumbs button[aria-current=true]{border-color:var(--sun)}
+#thumbs img{width:100%;height:100%;object-fit:contain}
+@media (max-width:600px){
+.brand{padding:12px 0 10px;gap:10px}.brand img{height:auto;width:min(100%,260px)}.brand span{font-size:15px;padding-left:10px}.brand small{font-size:12px}
+.top{gap:4px}.educar{padding:4px 8px;margin-bottom:12px}.educar img{height:52px}
+header h1{font-size:30px}header p{font-size:14px;margin-top:6px}
+#x{padding:16px 0 28px}
+.sl .art{height:min(62vh,440px);padding:6px}
+.nav{top:auto;bottom:-62px;width:48px;height:48px;font-size:24px;box-shadow:none}
+#prev{left:auto;right:62px}#next{right:4px}
+.bar2{margin-top:12px;padding-right:120px;min-height:52px}
+#play{display:none}
+.sl figcaption{padding:12px 14px 14px}
+#thumbs button{width:64px;height:52px}
+}
+#x{padding:28px 0 40px}
+</style>
+<section id="v-exposicao" class="wrap">
+  <div id="x">
+    <div class="car" aria-roledescription="carrossel" aria-label="Desenhos dos mascotes">
+      <div id="track" tabindex="0"></div>
+      <button class="nav" id="prev" aria-label="Desenho anterior">&#8249;</button>
+      <button class="nav" id="next" aria-label="Próximo desenho">&#8250;</button>
+    </div>
+    <div class="bar2"><span id="count" aria-live="polite"></span><button id="play">Pausar</button></div>
+    <div id="thumbs" aria-label="Escolher desenho"></div>
+    <p class="note">Toque no desenho para ampliar. Use as setas ou as miniaturas para navegar.</p>
+  </div>
+</section>
+
+<style>
+main{padding:28px 0 40px}
+#tabs .soon{font-size:12px;font-weight:800;background:var(--sun);color:#14183a;border-radius:99px;padding:1px 8px;margin-left:8px}
+#comovotar{max-width:760px;margin:0 auto;padding:28px 0 36px}
+#comovotar h2{font-size:clamp(30px,5vw,42px);color:var(--blue)}
+#comovotar h3{font-family:Bitter,Georgia,serif;font-size:22px;margin:28px 0 12px}
+.lead{font-size:19px;margin:8px 0 20px}
+.passos{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;gap:12px}
+.passos li{counter-increment:p;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 14px 16px 62px;position:relative;font-size:18px;line-height:1.45}
+.passos li::before{content:counter(p);position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.addr{display:block;margin:8px 0;font-size:clamp(16px,4.1vw,22px);font-weight:700;color:var(--blue);overflow-wrap:anywhere;background:color-mix(in srgb,var(--sun) 25%,transparent);border-radius:10px;padding:8px 12px}
+.ex{display:block;margin-top:8px;color:var(--soft);font-style:italic}
+.cp{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);font-weight:700}
+.cta{display:flex;align-items:center;justify-content:center;min-height:60px;margin:20px 0 8px;border-radius:16px;background:var(--blue);color:#fff;font-size:20px;font-weight:700;text-decoration:none;border:3px solid var(--sun)}
+.regras{background:var(--card);border-left:6px solid var(--sun);border-radius:12px;padding:6px 18px 10px;margin-top:22px}
+.regras ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:17px}
+#comovotar .pn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;margin-right:8px;vertical-align:2px}
+.alerta{background:color-mix(in srgb,var(--sun) 28%,var(--card));border:2px solid var(--sun);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.5}
+.alerta b:first-child{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
+#opcoes{display:grid;gap:8px}
+#opcoes button{display:grid;grid-template-columns:64px 1fr 32px;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;color:var(--ink);min-height:76px;cursor:pointer}
+#opcoes img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
+#opcoes b{display:block;font-family:Bitter,Georgia,serif;font-size:18px;color:var(--blue)}
+#opcoes small{font-size:14px;color:var(--soft);display:block}
+#opcoes .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:transparent}
+#opcoes button[aria-checked="true"]{border-color:var(--blue);border-width:3px;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+#opcoes button[aria-checked="true"] .ck{background:var(--blue);border-color:var(--blue);color:#fff}
+#fvoto{margin-top:8px}
+#fvoto label{display:block;font-weight:700;margin:14px 0 6px}
+#fvoto input:not([type=checkbox]){width:100%;min-height:54px;font:inherit;font-size:18px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#fvoto input:focus{outline:3px solid var(--sun);border-color:var(--blue)}
+#fvoto .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}
+#fvoto .ok input{width:24px;height:24px;flex:none;margin-top:2px}
+.hp{position:absolute!important;left:-9999px}
+.escolha{font-size:18px;background:var(--card);border-radius:12px;padding:10px 14px;border:2px dashed var(--line)}
+.escolha.tem{border:2px solid var(--blue)}
+.cta{width:100%;cursor:pointer}
+.cta:disabled{opacity:.6;cursor:wait}
+.msg{font-size:18px;line-height:1.5;margin:10px 0 0}
+.msg.ok{background:color-mix(in srgb,var(--blue) 12%,var(--card));border:2px solid var(--blue);border-radius:14px;padding:14px 16px}
+.msg.er{color:#b3261e;font-weight:700}
+.vt{margin-top:10px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--sun);background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+#lista{display:grid;gap:8px}
+#lista button{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);min-height:64px}
+#lista .n{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#17241c;font-weight:700;font-size:20px;display:grid;place-items:center}
+#lista b{display:block;font-family:Bitter,Georgia,serif;font-size:18px;color:var(--blue)}
+#lista small{font-size:15px;color:var(--soft)}
+.sl .art{position:relative}
+.num{position:absolute;top:10px;left:10px;bottom:auto!important;background:var(--sun)!important;color:#17241c!important;font-weight:700;font-size:20px!important;padding:4px 14px!important;z-index:1;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#breve{text-align:center;padding:56px 16px 64px;max-width:560px;margin:0 auto}
+#breve h2{font-size:clamp(32px,5vw,46px);color:var(--blue)}
+:root[data-theme=dark] #breve h2{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #breve h2{color:var(--sun)}}
+#breve p{color:var(--soft);margin:12px 0 22px}
+#breve a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none}
+.note{font-size:13px;color:var(--soft);margin:0 0 16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.c.on{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 30%,transparent)}
+.art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.art svg{width:100%;height:100%}
+.art img{width:100%;height:100%;object-fit:contain;background:#fff;cursor:zoom-in;display:block}
+#lb{position:fixed;inset:0;background:rgba(10,14,35,.92);display:none;place-items:center;z-index:9;padding:16px;cursor:zoom-out}
+#lb.show{display:grid}
+#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.art span{position:absolute;bottom:8px;left:8px;background:rgba(255,255,255,.85);color:#14183a;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m{font-size:22px;line-height:1.1}
+.e{font-size:14px;color:var(--soft);flex:1}
+.v{margin-top:8px;min-height:44px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);font-weight:800}
+.v:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.c.on .v{background:var(--ok);border-color:var(--ok);color:#fff}
+.v:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<main class="wrap" id="v-votacao" hidden>
+  <section id="comovotar" hidden>
+    <h2>Vote no seu mascote</h2>
+    <p class="lead">Escolha o mascote, escreva seu nome e seu e-mail e envie. Depois, confirme pelo e-mail que você vai receber.</p>
+    <div class="alerta" role="note"><b>Atenção: todo voto é confirmado por e-mail.</b> Você vai receber uma mensagem da Secretaria de Educação de Pojuca com o botão <b>Confirmar meu voto</b>. O voto só é contado depois desse clique. E-mails falsos, inexistentes ou repetidos não são computados.</div>
+    <h3><span class="pn">1</span> Escolha o mascote</h3>
+    <div id="opcoes" role="radiogroup" aria-label="Mascotes finalistas"></div>
+    <form id="fvoto" novalidate>
+      <h3><span class="pn">2</span> Seus dados</h3>
+      <p class="escolha" id="escolha" aria-live="polite">Nenhum mascote escolhido ainda.</p>
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" required placeholder="Ex.: Maria da Silva Santos">
+      <label for="email">Seu e-mail</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Ex.: maria@gmail.com">
+      <label class="hp" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="ok"><input type="checkbox" id="aceite" required> Autorizo o uso do meu nome e e-mail só para a conferência da votação.</label>
+      <button class="cta" type="submit" id="enviar">Enviar meu voto</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="regras"><h3>Regras</h3><ul>
+      <li>Um voto por e-mail. Vale o primeiro voto confirmado.</li>
+      <li>O voto só conta depois da confirmação pelo e-mail.</li>
+      <li>Não recebeu o e-mail? Olhe as pastas Spam e Promoções.</li>
+      <li>Seu nome e seu e-mail não serão divulgados.</li>
+    </ul></div>
+  </section>
+  <div id="breve">
+    <h2>Votação em breve</h2>
+    <p>A votação popular vai abrir em breve. Enquanto isso, conheça os finalistas na aba Exposição.</p>
+    <a href="#exposicao">Ver a exposição</a>
+  </div>
+  <div id="urna" hidden>
+  <p class="note">Votação exclusiva da comissão julgadora. Escolha um finalista e confirme. Você pode mudar o voto enquanto a votação estiver aberta. Só a coordenação vê o placar.</p>
+  <p class="note" id="note"></p>
+  <div id="grid"></div>
+  </div>
+</main>
+<style>
+#v-placar{padding-top:28px;padding-bottom:40px}
+#v-placar>section{max-width:760px;margin:0 auto}
+#v-placar h2{font-size:clamp(30px,5vw,42px);color:var(--blue)}
+.ptot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:6px 0 18px;font-size:17px;color:var(--soft)}
+.ptot b{font-size:30px;color:var(--ink);font-family:Bitter,Georgia,serif}
+.ao{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--blue)}
+.ao i{width:10px;height:10px;border-radius:50%;background:#2fa35a;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.ao i{animation:none}}
+#pbars{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:30px 52px 1fr auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
+.pr .pos{font-weight:800;font-size:18px;text-align:center;color:var(--soft)}
+.pr img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#fff}
+.pr .nm{font-family:Bitter,Georgia,serif;font-size:17px;color:var(--blue);line-height:1.25}
+.pr .nm small{display:block;font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:13px;color:var(--soft)}
+.pr .br{height:10px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.pr .br i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .6s}
+.pr .q{text-align:right;font-weight:800;font-size:20px;min-width:52px}
+.pr .q small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.pnote{font-size:15px;color:var(--soft);margin-top:14px}
+</style>
+<main class="wrap" id="v-placar" hidden>
+  <section>
+    <h2>Placar ao vivo</h2>
+    <div class="ptot"><span><b id="ptotal">–</b> votos confirmados</span><span class="ao"><i></i> Atualiza sozinho</span><span id="phora"></span></div>
+    <div id="pbars"></div>
+    <p class="pnote">Contam só os votos confirmados pelo e-mail. Votos aguardando confirmação ainda não aparecem.</p>
+  </section>
+</main>
+
+<style>
+#res.off{display:none}
+#res{background:var(--sun);color:#14183a;padding:30px 0 36px}
+#res h2{font-size:clamp(28px,4vw,40px)}
+#res .sub{margin:6px 0 18px;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.row .n{font-weight:700;font-size:15px}
+.bar{height:14px;background:rgba(20,24,58,.15);border-radius:99px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.row .q{font-weight:800;text-align:end}
+#who{margin-top:18px;font-size:14px}
+</style>
+<section id="res" hidden>
+  <div class="wrap">
+    <h2>Placar da comissão</h2>
+    <p class="sub" id="tot"></p>
+    <div id="bars"></div>
+    <p id="who"></p>
+  </div>
+</section>
+
+<style>
+#conf{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:14px 0;transform:translateY(110%);transition:transform .2s;z-index:5}
+#conf.show{transform:none}
+#conf .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#conf p{margin:0;font-weight:700}
+#conf button{min-height:44px;padding:0 18px;border-radius:12px;border:0;font-weight:800}
+#yes{background:var(--sun);color:#14183a}
+#no{background:transparent;color:inherit;border:2px solid currentColor!important}
+footer{background:var(--blue);color:#e3eee5;margin-top:24px}
+footer .wrap{display:flex;align-items:center;gap:16px;padding-top:22px;padding-bottom:28px;font-size:13px;line-height:1.45;flex-wrap:wrap}
+footer img{height:44px;width:auto;max-width:100%}
+footer b{color:#fff}
+</style>
+<div id="conf" aria-live="polite">
+  <div class="wrap">
+    <p id="ctext"></p>
+    <div><button id="no">Cancelar</button> <button id="yes">Confirmar voto</button></div>
+  </div>
+</div>
+<div id="lb" role="dialog" aria-label="Desenho ampliado"><img alt=""></div>
+<footer><div class="stripe"></div><div class="wrap"><img src="img/logo-pojuca-seduc-branca.png" alt=""><div><b>Secretaria Municipal de Educação de Pojuca</b><br>S.I.T.E. · Coordenação de Inovação e Tecnologias Educacionais. Dúvidas sobre a votação: seducsitepojuca@gmail.com</div></div></footer>
+
+<script>
+{
+const F=[
+ ['conselheiro-saraiva','Escola Municipal Conselheiro Saraiva','Yuca, a princesinha do petróleo'],
+ ['emilia-trindade','Escola Municipal Emília Bonfim Trindade','Manu'],
+ ['heradio','Escola Municipal Herádio Fonseca Barroso','Inesinha'],
+ ['joao-costa-liborio','Escola Municipal João da Costa Libório','Alfabella'],
+ ['joao-paulo-ii','Escola Municipal João Paulo II','Alfabetiza'],
+ ['nelson-xavier','Escola Municipal Nelson Xavier','Alfabetina, a guardiã das letras'],
+ ['nilza-rego','Centro de Ensino Pré-Escolar Nilza Silva Rêgo','Bailarina Leitora'],
+ ['norma-rego','Escola Municipal Norma Guimarães Rêgo','Boi Saber'],
+ ['pedro-leal','Núcleo Educacional Pedro Leal Cardoso (Miranga)','Alfa Trilhinho'],
+ ['eudes','Escola Municipal Professor Eudes José Argolo Guimarães','Borboleitura'],
+ ['joao-silva-assis','Escola Municipal Professor João Silva de Assis','Alfa Linda'],
+ ['livia-maria','Escola Municipal Professora Lívia Maria de Araújo Pereira','Pojukita'],
+ ['tereza-marins','Escola Municipal Professora Tereza Freire Marins','Boi Letrando']
+].map(([id,e,m],i)=>({id,e,m,h:(i*47+12)%360}));
+const byId=Object.fromEntries(F.map(f=>[f.id,f]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=m=>m.split(/[ ,]+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const art=f=>`<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="hsl(${f.h} 85% 62%)"/><circle cx="330" cy="40" r="70" fill="hsl(${(f.h+40)%360} 90% 72%)"/><circle cx="60" cy="270" r="90" fill="hsl(${(f.h+200)%360} 70% 55%)" opacity=".55"/><circle cx="200" cy="150" r="78" fill="#fff" opacity=".92"/><text x="200" y="172" text-anchor="middle" font-family="Bitter,Georgia,serif" font-weight="800" font-size="64" fill="hsl(${f.h} 70% 32%)">${esc(ini(f.m))}</text></svg>`;
+
+const P=Object.fromEntries(['eudes','emilia-trindade','joao-silva-assis','pedro-leal','joao-costa-liborio','tereza-marins','joao-paulo-ii','livia-maria','norma-rego','nilza-rego','conselheiro-saraiva','heradio','nelson-xavier'].map(k=>[k,'img/'+k+'.jpg']));
+const left=F.length-Object.keys(P).length;
+$('#note').textContent=left?`Toque no desenho para ampliar. ${left} desenhos ainda aparecem como espaço reservado até as fotos chegarem.`:'Toque no desenho para ampliar.';
+$('#grid').innerHTML=F.map(f=>`<article class="c" id="c-${f.id}"><div class="art">${P[f.id]?`<img src="${P[f.id]}" alt="Desenho do mascote ${esc(f.m)}" loading="lazy">`:art(f)+'<span>Desenho pendente</span>'}</div><div class="b"><div class="m">${esc(f.m)}</div><div class="e">${esc(f.e)}</div><button class="v" data-id="${f.id}" disabled>Votar neste</button></div></article>`).join('');
+
+const AU={'conselheiro-saraiva':['Autora','Isis Pereira'],'emilia-trindade':['Autora','Grazielly Soares'],'heradio':['Autora','Heloise Conceição'],'joao-costa-liborio':['Autora','Quezia Siqueira'],'joao-paulo-ii':['Autora','Mayse Souza'],'nelson-xavier':['Autora','Stephany Paiva'],'nilza-rego':['Autora','Sophie Andrade'],'norma-rego':['Autor','Mathias Novaes'],'pedro-leal':['Autora','Alice Santos'],'eudes':['Autora','Maria Flor Souza'],'joao-silva-assis':['Autora','Ana Liz Santiago'],'livia-maria':['Autora','Alice Gabrielly Santos'],'tereza-marins':['Autor','Mikael Reis']};
+const tr=$('#track');
+tr.innerHTML=F.map((f,i)=>`<figure class="sl"><div class="esc">${esc(f.e)}</div><div class="art"><span class="num">Nº ${i+1}</span>${P[f.id]?`<img src="${P[f.id]}" alt="Desenho do mascote ${esc(f.m)}">`:art(f)}</div><figcaption><div class="m">${esc(f.m)}</div>${AU[f.id]?`<div class="au">${AU[f.id][0]}: <b>${esc(AU[f.id][1])}</b></div>`:''}<button class="vt" data-vote="${i}">Votar neste mascote</button></figcaption></figure>`).join('');
+$('#thumbs').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="${esc(f.m)}, ${esc(f.e)}">${P[f.id]?`<img src="${P[f.id]}" alt="" loading="lazy">`:''}</button>`).join('');
+let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null,hold=0;
+const go=i=>{cur=(i+F.length)%F.length;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'})};
+const mark=()=>{$("#count").textContent=`${cur+1} de ${F.length}`;document.querySelectorAll('#thumbs button').forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur&&i>=0&&i<F.length){cur=i;mark()}},{passive:true});
+const tick=()=>{if(auto&&Date.now()>hold&&!document.hidden&&!$('#v-exposicao').hidden&&!$('#lb').classList.contains('show'))go(cur+1)};
+timer=setInterval(tick,4500);
+const pause=()=>{hold=Date.now()+9000};
+['pointerdown','wheel','touchstart','keydown'].forEach(ev=>tr.addEventListener(ev,pause,{passive:true}));
+$('#prev').addEventListener('click',()=>{pause();go(cur-1)});
+$('#next').addEventListener('click',()=>{pause();go(cur+1)});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pause();go(+b.dataset.i)});
+const setPlay=()=>{$('#play').textContent=auto?'Pausar':'Rodar automático'};
+$('#play').addEventListener('click',()=>{auto=!auto;setPlay()});setPlay();
+addEventListener('resize',()=>tr.scrollTo({left:cur*tr.clientWidth}));
+tr.addEventListener('click',e=>{const i=e.target.closest('.art img');if(!i)return;pause();const l=$('#lb img');l.src=i.src;l.alt=i.alt;$('#lb').classList.add('show')});
+mark();
+const OPEN=false,VOTE=true;
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyBtzZIubiKfJYbUVPmayFVxGGI5q3vwnWJGq0tM1yjjHdTtwmmntHwPGcHqL4tOH1b/exec';// endereço do App da Web (Apps Script)
+let sel=-1;
+$('#opcoes').innerHTML=F.map((f,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><img src="${P[f.id]}" alt="" loading="lazy"><span><b>Nº ${i+1} · ${esc(f.m)}</b><small>${esc(f.e)}</small></span><span class="ck" aria-hidden="true">✓</span></button>`).join('');
+const pick=i=>{sel=i;document.querySelectorAll('#opcoes button').forEach(b=>b.setAttribute('aria-checked',+b.dataset.i===i));const e=$('#escolha');e.classList.add('tem');e.innerHTML=`Você escolheu: <b>Nº ${i+1} · ${esc(F[i].m)}</b>`};
+$('#opcoes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);$('#fvoto').scrollIntoView({behavior:'smooth',block:'start'})});
+tr.addEventListener('click',e=>{const b=e.target.closest('.vt');if(!b)return;e.stopPropagation();location.hash='votacao';setTimeout(()=>{pick(+b.dataset.vote);$('#fvoto').scrollIntoView({block:'start'})},60)});
+const msg=(t,c)=>{const m=$('#msg');m.className='msg '+(c||'');m.innerHTML=t};
+try{const v=JSON.parse(localStorage.getItem('voto-mascote')||'null');if(v)msg(`Você já enviou um voto deste aparelho (Nº ${v.n} · ${esc(v.m)}). Se ainda não confirmou, abra o e-mail da Secretaria e toque em <b>Confirmar meu voto</b>.`,'ok')}catch(e){}
+$('#fvoto').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=$('#nome').value.trim().replace(/\s+/g,' '),email=$('#email').value.trim().toLowerCase();
+  if(sel<0){msg('Escolha um mascote na lista acima.','er');$('#opcoes').scrollIntoView({behavior:'smooth'});return}
+  if(nome.split(' ').length<2){msg('Escreva seu nome completo (nome e sobrenome).','er');$('#nome').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg('Confira o seu e-mail. Exemplo: maria@gmail.com','er');$('#email').focus();return}
+  if(!$('#aceite').checked){msg('Marque a autorização para enviar o voto.','er');return}
+  if(!ENDPOINT){msg('A votação ainda está sendo ligada. Tente de novo em breve.','er');return}
+  const bt=$('#enviar');bt.disabled=true;bt.textContent='Enviando…';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome,email,numero:sel+1,site:$('#fvoto').site.value})});
+    const d=await r.json();
+    if(d.ok){
+      try{localStorage.setItem('voto-mascote',JSON.stringify({n:sel+1,m:F[sel].m}))}catch(e){}
+      msg(d.status==='ja_votou'?'Este e-mail já tem um voto confirmado. Vale só o primeiro voto.':`<b>Falta só um passo!</b> Enviamos um e-mail para <b>${esc(email)}</b>. Abra a mensagem da Secretaria de Educação e toque em <b>Confirmar meu voto</b>. Sem a confirmação, o voto não é contado.${d.fila?' Por causa do grande número de votos, o e-mail pode chegar em até 24 horas.':''}`,'ok');
+      $('#fvoto').reset();
+    }else msg(d.erro||'Não foi possível registrar o voto. Confira os dados e tente de novo.','er');
+  }catch(err){msg('Sem conexão com o sistema de votos. Verifique a internet e tente de novo.','er')}
+  bt.disabled=false;bt.textContent='Enviar meu voto';
+});
+let pTimer=null,pData=null;
+const drawPlacar=d=>{
+  const c=(d&&d.contagem)||{};const rows=F.map((f,i)=>({f,i,q:+c[i+1]||0}));
+  const tot=rows.reduce((a,r)=>a+r.q,0),max=Math.max(1,...rows.map(r=>r.q));
+  rows.sort((a,b)=>b.q-a.q||a.i-b.i);
+  $('#ptotal').textContent=d?tot.toLocaleString('pt-BR'):'–';
+  let pos=0,last=-1;
+  $('#pbars').innerHTML=rows.map((r,k)=>{if(r.q!==last){pos=k+1;last=r.q}return `<div class="pr"><span class="pos">${tot?pos+'º':''}</span><img src="${P[r.f.id]}" alt=""><div><div class="nm">Nº ${r.i+1} · ${esc(r.f.m)}<small>${esc(r.f.e)}</small></div><div class="br"><i style="width:${r.q/max*100}%"></i></div></div><div class="q">${r.q}<small>${tot?Math.round(r.q/tot*100)+'%':'0%'}</small></div></div>`}).join('');
+};
+const loadPlacar=async()=>{
+  clearTimeout(pTimer);if($('#v-placar').hidden)return;
+  if(!ENDPOINT){drawPlacar(null);$('#phora').textContent='O placar abre quando a votação começar.';return}
+  try{const r=await fetch(ENDPOINT+'?placar=1',{cache:'no-store'});pData=await r.json();drawPlacar(pData);$('#phora').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+  catch(e){if(!pData)drawPlacar(null);$('#phora').textContent='Sem conexão. Tentando de novo…'}
+  pTimer=setTimeout(loadPlacar,30000);
+};
+const route=()=>{const t=location.hash==='#votacao'?'votacao':location.hash==='#placar'?'placar':'exposicao';
+  $('#v-exposicao').hidden=t!=='exposicao';$('#v-votacao').hidden=t!=='votacao';$('#v-placar').hidden=t!=='placar';if(t==='placar')loadPlacar();$('#status').hidden=!OPEN||t!=='votacao';
+  $('#res').classList.toggle('off',!OPEN||t!=='votacao');$('#breve').hidden=OPEN||VOTE;$('#comovotar').hidden=!VOTE;$('#urna').hidden=!OPEN;
+  document.querySelectorAll('#tabs a').forEach(x=>{if(x.dataset.t===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
+addEventListener('hashchange',route);route();
+let db=null,user=null,ref=null,mine=null,pending=null,busy=false,ready=false;
+const status=h=>{$('#status').innerHTML=h};
+const paint=()=>{
+  document.querySelectorAll('.c').forEach(c=>c.classList.toggle('on',c.id==='c-'+mine));
+  document.querySelectorAll('.v').forEach(b=>{b.disabled=!ready||busy;b.textContent=b.dataset.id===mine?'Seu voto ✓':'Votar neste'});
+  if(ready)status(mine?`Seu voto: <b>${esc(byId[mine]?.m||'—')}</b>. Para mudar, escolha outro finalista.`:'Você ainda não votou. Escolha um finalista abaixo.');
+};
+
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.v');if(!b||b.disabled||b.dataset.id===mine)return;
+  pending=b.dataset.id;$('#ctext').textContent='Confirmar voto em '+byId[pending].m+'?';$('#conf').classList.add('show');$('#yes').focus();
+});
+$('#grid').addEventListener('click',e=>{const i=e.target.closest('.art img');if(!i)return;const l=$('#lb img');l.src=i.src;l.alt=i.alt;$('#lb').classList.add('show')});
+$('#lb').addEventListener('click',()=>$('#lb').classList.remove('show'));
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('show')});
+$('#no').addEventListener('click',()=>{pending=null;$('#conf').classList.remove('show')});
+$('#yes').addEventListener('click',async()=>{
+  if(!pending||busy)return;const id=pending;pending=null;$('#conf').classList.remove('show');
+  busy=true;paint();
+  try{await ref.set({pick:id,at:Date.now()})}
+  catch(err){status('Não foi possível registrar o voto. Verifique se você foi convidado como jurado (permissão de Colaborador).')}
+  busy=false;paint();
+});
+
+const results=async docs=>{
+  const votes=docs.map(d=>({id:d.id,pick:d.data().pick})).filter(v=>byId[v.pick]);
+  const n=votes.length,count={};votes.forEach(v=>count[v.pick]=(count[v.pick]||0)+1);
+  const rows=F.map(f=>({f,q:count[f.id]||0})).sort((a,b)=>b.q-a.q||a.f.m.localeCompare(b.f.m));
+  const max=Math.max(1,...rows.map(r=>r.q));
+  $('#tot').textContent=n?`${n} jurado${n>1?'s':''} votou${n>1?'ram':''} até agora.`:'Nenhum voto registrado ainda.';
+  $('#bars').innerHTML=rows.map(r=>`<div class="row"><div><div class="n">${esc(r.f.m)}</div><div class="bar"><i style="width:${r.q/max*100}%"></i></div></div><div class="q">${r.q}</div></div>`).join('');
+  if(n){const ps=await user.profiles(votes.map(v=>v.id));$('#who').textContent='Já votaram: '+votes.map(v=>ps[v.id]?.name||'Jurado').join(', ')+'.'}
+  else $('#who').textContent='';
+};
+
+(async()=>{
+  if(!OPEN)return;
+  const t=setTimeout(()=>{if(!ready)status('A conexão está demorando. Confira a internet e reabra a página.')},10000);
+  db=await claude.use('db');user=await claude.use('user');
+  if(!db||!user){clearTimeout(t);status('A votação só funciona aberta pelo link do claude.ai, com a conta do jurado conectada.');return}
+  const me=await user.id();ref=db.doc('votes/'+me);
+  ref.onSnapshot(s=>{clearTimeout(t);mine=s.exists?s.data().pick:null;ready=true;paint()},()=>{clearTimeout(t);ready=true;paint()});
+  if(await user.canEdit()){
+    $('#res').hidden=false;
+    db.collection('votes').onSnapshot(q=>results(q.docs),()=>{$('#tot').textContent='Não foi possível carregar o placar.'});
+  }
+})();
+}
+</script>
+</body>
+</html>
