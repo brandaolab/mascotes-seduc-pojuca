@@ -194,8 +194,8 @@ main{padding:28px 0 40px}
   <div class="confbox" id="confbox" hidden role="status" aria-live="polite"></div>
   <section id="comovotar" hidden>
     <h2>Vote no seu mascote</h2>
-    <p class="lead">Escolha o mascote, escreva seu nome e seu e-mail e envie. Depois, confirme pelo e-mail que você vai receber.</p>
-    <div class="alerta" role="note"><b>Atenção: todo voto é confirmado por e-mail.</b> Você vai receber uma mensagem da Secretaria de Educação de Pojuca com o botão <b>Confirmar meu voto</b>. O voto só é contado depois desse clique. E-mails falsos, inexistentes ou repetidos não são computados.</div>
+    <p class="lead">Escolha o mascote, escreva seu nome e seu e-mail e envie. Pronto: seu voto já conta.</p>
+    <div class="alerta" role="note"><b>Atenção: todos os votos são conferidos pela Secretaria de Educação.</b> Vale um voto por pessoa e por e-mail. Votos com nome falso, e-mail inexistente, e-mail temporário ou variações do mesmo e-mail são anulados na conferência.</div>
     <h3><span class="pn">1</span> Escolha o mascote</h3>
     <div id="opcoes" role="radiogroup" aria-label="Mascotes finalistas"></div>
     <form id="fvoto" novalidate>
@@ -211,9 +211,9 @@ main{padding:28px 0 40px}
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
     <div class="regras"><h3>Regras</h3><ul>
-      <li>Um voto por e-mail. Vale o primeiro voto confirmado.</li>
-      <li>O voto só conta depois da confirmação pelo e-mail.</li>
-      <li>Não recebeu o e-mail? Olhe as pastas Spam e Promoções.</li>
+      <li>Um voto por pessoa e por e-mail. Vale o primeiro voto.</li>
+      <li>Variações do mesmo e-mail (com pontos ou com “+”) contam como o mesmo e-mail.</li>
+      <li>Você pode receber um e-mail da Secretaria para confirmar que foi você. Confirmar é opcional e ajuda na conferência.</li>
       <li>Seu nome e seu e-mail não serão divulgados.</li>
     </ul></div>
   </section>
@@ -253,9 +253,9 @@ main{padding:28px 0 40px}
 <main class="wrap" id="v-placar" hidden>
   <section>
     <h2>Placar ao vivo</h2>
-    <div class="ptot"><span><b id="ptotal">–</b> votos confirmados</span><span class="ao"><i></i> Atualiza sozinho</span><span id="phora"></span></div>
+    <div class="ptot"><span><b id="ptotal">–</b> votos válidos</span><span class="ao"><i></i> Atualiza sozinho</span><span id="phora"></span></div>
     <div id="pbars"></div>
-    <p class="pnote">Contam só os votos confirmados pelo e-mail. Votos aguardando confirmação ainda não aparecem.</p>
+    <p class="pnote">Mostra os votos válidos. Votos repetidos não contam, e a Secretaria pode anular votos irregulares na conferência.</p>
   </section>
 </main>
 
@@ -359,7 +359,7 @@ const pick=i=>{sel=i;document.querySelectorAll('#opcoes button').forEach(b=>b.se
 $('#opcoes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);$('#fvoto').scrollIntoView({behavior:'smooth',block:'start'})});
 tr.addEventListener('click',e=>{const b=e.target.closest('.vt');if(!b)return;e.stopPropagation();location.hash='votacao';setTimeout(()=>{pick(+b.dataset.vote);$('#fvoto').scrollIntoView({block:'start'})},60)});
 const msg=(t,c)=>{const m=$('#msg');m.className='msg '+(c||'');m.innerHTML=t};
-try{const v=JSON.parse(localStorage.getItem('voto-mascote')||'null');if(v)msg(`Você já enviou um voto deste aparelho (Nº ${v.n} · ${esc(v.m)}). Se ainda não confirmou, abra o e-mail da Secretaria e toque em <b>Confirmar meu voto</b>.`,'ok')}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('voto-mascote')||'null');if(v)msg(`Você já votou deste aparelho (Nº ${v.n} · ${esc(v.m)}). Obrigado por participar!`,'ok')}catch(e){}
 $('#fvoto').addEventListener('submit',async e=>{
   e.preventDefault();
   const nome=$('#nome').value.trim().replace(/\s+/g,' '),email=$('#email').value.trim().toLowerCase();
@@ -374,7 +374,7 @@ $('#fvoto').addEventListener('submit',async e=>{
     const d=await r.json();
     if(d.ok){
       try{localStorage.setItem('voto-mascote',JSON.stringify({n:sel+1,m:F[sel].m}))}catch(e){}
-      msg(d.status==='ja_votou'?'Este e-mail já tem um voto confirmado. Vale só o primeiro voto.':`<b>Falta só um passo!</b> Enviamos um e-mail para <b>${esc(email)}</b>. Abra a mensagem da Secretaria de Educação e toque em <b>Confirmar meu voto</b>. Sem a confirmação, o voto não é contado.${d.fila?' Por causa do grande número de votos, o e-mail pode chegar em até 24 horas.':''}`,'ok');
+      msg(d.status==='ja_votou'?'Este e-mail já votou. Vale só o primeiro voto de cada e-mail.':`<b>Voto registrado! Obrigado por participar.</b> Seu voto no mascote <b>Nº ${sel+1} · ${esc(F[sel].m)}</b> já está contando. <a href="#placar">Ver o placar</a>`,'ok');
       $('#fvoto').reset();
     }else msg(d.erro||'Não foi possível registrar o voto. Confira os dados e tente de novo.','er');
   }catch(err){msg('Sem conexão com o sistema de votos. Verifique a internet e tente de novo.','er')}
